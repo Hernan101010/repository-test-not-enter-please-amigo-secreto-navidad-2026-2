@@ -1137,7 +1137,8 @@
                 return;
             }
 
-            const formattedName = rawName.replace(/\b\w/g, l => l.toUpperCase());
+            // Conservar la escritura original: \b y \w no reconocen correctamente letras acentuadas como á, é o ñ.
+            const formattedName = rawName.replace(/\s+/g, ' ');
             const existingIdx = adminDraft.entries.findIndex(
                 e => e.name.toLowerCase() === formattedName.toLowerCase()
             );
